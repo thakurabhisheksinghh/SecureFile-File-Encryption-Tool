@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureFile | File Encryption & Decryption</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">SecureFile</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>File Encryption & <span class="highlight">Decryption</span></h1>
+        <p>
+            Protect your sensitive files using AES-256-GCM encryption.
+            Secure your data and maintain your privacy.
+        </p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="tools">
+
+        <div class="tool-card">
+            <h2>Encrypt File</h2>
+            <p>Protect your file with password-based encryption.</p>
+
+            <form action="{{ url_for('encrypt') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <label>Select File</label>
+                <input type="file" name="file" required>
+
+                <label>Encryption Password</label>
+                <input type="password"
+                       name="password"
+                       minlength="12"
+                       placeholder="Minimum 12 characters"
+                       required>
+
+                <button type="submit">Encrypt File</button>
+            </form>
+        </div>
+
+        <div class="tool-card">
+            <h2>Decrypt File</h2>
+            <p>Restore your original file using the correct password.</p>
+
+            <form action="{{ url_for('decrypt') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <label>Select Encrypted File</label>
+                <input type="file" name="file" required>
+
+                <label>Decryption Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+
+                <button type="submit">Decrypt File</button>
+            </form>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>SecureFile | AES-256-GCM File Security Application</p>
+</footer>
+
+</body>
+</html>
